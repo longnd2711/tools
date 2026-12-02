@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tạo Mã QR Tĩnh</title>
+    <title>Tạo Mã QR Tĩnh Nâng Cao</title>
     <!-- Tải Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Tải Font Inter từ Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Tải nhiều Font chữ đẹp từ Google Fonts hỗ trợ tiếng Việt tốt -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@500;600;700;800&family=Playfair+Display:wght@600;700;800&family=JetBrains+Mono:wght@500;700&family=Pacifico&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <!-- Tải thư viện QRCodeStyling -->
     <script type="text/javascript" src="https://unpkg.com/qr-code-styling@1.6.0-rc.1/lib/qr-code-styling.js"></script>
     <!-- Tải FontAwesome cho các biểu tượng -->
@@ -17,29 +17,51 @@
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
+                        sans: ['Be Vietnam Pro', 'Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
                     }
                 }
             }
         }
     </script>
+    <style>
+        /* Custom scrollbar nhẹ nhàng */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col justify-between antialiased selection:bg-indigo-100 selection:text-indigo-700">
 
     <!-- Header -->
-    <header class="bg-white border-b border-slate-200 sticky top-0 z-20 shadow-sm">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+    <header class="bg-white/95 backdrop-blur border-b border-slate-200 sticky top-0 z-20 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
             <div class="flex items-center space-x-3">
-                <div class="w-10 h-10 bg-indigo-600 rounded-xl flex items-center justify-center text-white shadow-md shadow-indigo-200">
+                <div class="w-10 h-10 bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-500 rounded-xl flex items-center justify-center text-white shadow-md shadow-indigo-200">
                     <i class="fa-solid fa-qrcode text-xl"></i>
                 </div>
                 <div>
-                    <h1 class="text-lg sm:text-xl font-bold text-slate-900 leading-tight">QR Code Generator</h1>
-                    <p class="text-xs text-slate-500 hidden sm:block">Tạo mã QR đa định dạng & tùy biến Logo</p>
+                    <h1 class="text-lg sm:text-xl font-bold text-slate-900 leading-tight flex items-center gap-2">
+                        <span>QR Code Studio</span>
+                        <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-600 border border-indigo-100">Pro</span>
+                    </h1>
+                    <p class="text-xs text-slate-500 hidden sm:block">Gradient đa sắc • Khung viền • Nhãn chữ bên dưới • Logo tùy biến</p>
                 </div>
             </div>
             <div class="flex items-center space-x-2">
-                <button id="resetBtn" class="px-3 py-2 text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition-colors flex items-center gap-1.5 cursor-pointer">
+                <button id="resetBtn" type="button" class="px-3 py-2 text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition-colors flex items-center gap-1.5 cursor-pointer">
                     <i class="fa-solid fa-rotate-left"></i>
                     <span>Đặt lại</span>
                 </button>
@@ -48,9 +70,9 @@
     </header>
 
     <!-- Main Content -->
-    <main class="max-w-6xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 flex-grow">
+    <main class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 flex-grow">
         <!-- Hộp thông báo (Toast thay thế alert) -->
-        <div id="toastMessage" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg flex items-center gap-3 text-sm font-medium max-w-sm">
+        <div id="toastMessage" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl flex items-center gap-3 text-sm font-medium max-w-sm border border-slate-700/60">
             <i id="toastIcon" class="fa-solid fa-circle-check text-emerald-400 text-base shrink-0"></i>
             <span id="toastText">Đã tải xuống mã QR!</span>
         </div>
@@ -213,13 +235,13 @@
                 <div class="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-slate-200/80">
                     <div class="flex items-center gap-2.5 mb-4">
                         <span class="w-7 h-7 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold text-sm">2</span>
-                        <h2 class="text-base font-semibold text-slate-900">Thông số kỹ thuật & Kiểu dáng</h2>
+                        <h2 class="text-base font-semibold text-slate-900">Thông số kỹ thuật & Kiểu dáng chấm</h2>
                     </div>
                     
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                         <div>
                             <div class="flex justify-between items-center mb-1.5">
-                                <label for="qrSize" class="text-sm font-medium text-slate-700">Kích thước xuất (px)</label>
+                                <label for="qrSize" class="text-sm font-medium text-slate-700">Kích thước lõi QR (px)</label>
                                 <span id="qrSizeVal" class="text-xs font-semibold bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded-md">300 x 300</span>
                             </div>
                             <input type="range" id="qrSize" min="150" max="1000" step="10" value="300" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-600">
@@ -238,7 +260,7 @@
                                 <option value="Q">Khá cao - Q (25% khôi phục)</option>
                                 <option value="H">Cao nhất - H (30% - Khuyên dùng khi có Logo)</option>
                             </select>
-                            <p class="text-[11px] text-slate-500 mt-1">Mức cao giúp mã dễ quét hơn khi bị che bởi logo hoặc vCard dài.</p>
+                            <p class="text-[11px] text-slate-500 mt-1">Mức cao giúp mã dễ quét hơn khi có logo hoặc màu gradient.</p>
                         </div>
 
                         <div>
@@ -249,56 +271,230 @@
                                 <option value="rounded" selected>Bo góc nhẹ (Rounded)</option>
                                 <option value="extra-rounded">Bo góc mềm mại (Extra Rounded)</option>
                                 <option value="classy">Cổ điển (Classy)</option>
+                                <option value="classy-rounded">Cổ điển bo tròn (Classy Rounded)</option>
                             </select>
                         </div>
 
                         <div>
                             <div class="flex justify-between items-center mb-1.5">
-                                <label for="qrMargin" class="text-sm font-medium text-slate-700">Viền trắng xung quanh</label>
-                                <span id="qrMarginVal" class="text-xs font-semibold bg-slate-100 text-slate-700 px-2 py-0.5 rounded-md">10 px</span>
+                                <label for="qrMargin" class="text-sm font-medium text-slate-700">Đệm trắng xung quanh mã</label>
+                                <span id="qrMarginVal" class="text-xs font-semibold bg-slate-100 text-slate-700 px-2 py-0.5 rounded-md">12 px</span>
                             </div>
-                            <input type="range" id="qrMargin" min="0" max="50" step="2" value="10" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-600">
+                            <input type="range" id="qrMargin" min="0" max="50" step="2" value="12" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-600">
                         </div>
                     </div>
                 </div>
 
-                <!-- 3. Màu sắc -->
-                <div class="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-slate-200/80">
-                    <div class="flex items-center gap-2.5 mb-4">
-                        <span class="w-7 h-7 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold text-sm">3</span>
-                        <h2 class="text-base font-semibold text-slate-900">Màu sắc</h2>
+                <!-- 3. Màu sắc & Gradient (2-3 màu cho Chấm QR, Nền, Đường viền) -->
+                <div class="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-slate-200/80 space-y-5">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-7 h-7 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold text-sm">3</span>
+                            <h2 class="text-base font-semibold text-slate-900">Màu sắc & Gradient (2 – 3 màu)</h2>
+                        </div>
+                        <span class="text-xs text-slate-500 hidden sm:inline">Hỗ trợ đơn sắc & chuyển màu phổ biến</span>
                     </div>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                        <div>
-                            <label class="block text-sm font-medium text-slate-700 mb-1.5">Màu của mã QR (Tiền cảnh)</label>
-                            <div class="flex items-center gap-2.5">
-                                <input type="color" id="fgColor" value="#0f172a" class="w-11 h-10 rounded-lg border border-slate-300 cursor-pointer p-0.5 bg-white">
-                                <input type="text" id="fgColorHex" value="#0F172A" maxlength="7" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-mono uppercase text-slate-800 focus:border-indigo-500 outline-none">
+                    <!-- Tab chọn đối tượng tô màu: Chấm QR / Nền / Viền -->
+                    <div class="grid grid-cols-3 gap-2 p-1 bg-slate-100 rounded-xl">
+                        <button type="button" data-colortarget="dots" class="color-target-btn active py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold bg-white text-indigo-600 shadow-sm transition-all flex items-center justify-center gap-1.5 cursor-pointer">
+                            <i class="fa-solid fa-braille"></i>
+                            <span>Chấm QR</span>
+                        </button>
+                        <button type="button" data-colortarget="bg" class="color-target-btn py-2 px-3 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 transition-all flex items-center justify-center gap-1.5 cursor-pointer">
+                            <i class="fa-solid fa-fill-drip"></i>
+                            <span>Màu nền</span>
+                        </button>
+                        <button type="button" data-colortarget="border" class="color-target-btn py-2 px-3 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 transition-all flex items-center justify-center gap-1.5 cursor-pointer">
+                            <i class="fa-regular fa-square"></i>
+                            <span>Đường viền</span>
+                        </button>
+                    </div>
+
+                    <!-- Panel cấu hình màu động cho từng đối tượng (dots / bg / border) -->
+                    <div id="colorControlPanel" class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 space-y-4">
+                        <!-- Hàng 1: Chế độ (Đơn sắc / Gradient 2 màu / Gradient 3 màu) + Hướng chuyển màu -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="colorModeSelect" class="block text-xs font-semibold text-slate-700 mb-1.5">Kiểu tô màu</label>
+                                <select id="colorModeSelect" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900 bg-white focus:border-indigo-500 outline-none">
+                                    <option value="solid">Đơn sắc (1 màu)</option>
+                                    <option value="gradient2" selected>Gradient 2 màu</option>
+                                    <option value="gradient3">Gradient 3 màu</option>
+                                </select>
                             </div>
+                            <div id="gradientDirGroup">
+                                <label for="gradientDirSelect" class="block text-xs font-semibold text-slate-700 mb-1.5">Hướng Gradient</label>
+                                <select id="gradientDirSelect" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900 bg-white focus:border-indigo-500 outline-none">
+                                    <option value="linear-135" selected>Chéo xuống phải (135°)</option>
+                                    <option value="linear-45">Chéo lên phải (45°)</option>
+                                    <option value="linear-90">Ngang trái sang phải (90°)</option>
+                                    <option value="linear-180">Dọc trên xuống dưới (180°)</option>
+                                    <option value="radial">Tỏa tròn từ tâm (Radial)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Tùy chọn nền trong suốt (chỉ hiện khi chọn tab Màu nền) -->
+                        <div id="bgTransparentRow" class="hidden pt-1">
+                            <label class="inline-flex items-center cursor-pointer text-xs font-semibold text-slate-700">
+                                <input type="checkbox" id="transparentBg" class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 mr-2">
+                                Sử dụng nền trong suốt (Transparent Background)
+                            </label>
+                        </div>
+
+                        <!-- Các bảng màu Gradient phổ biến (2 & 3 màu) -->
+                        <div id="gradientPresetsSection" class="space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-semibold text-slate-700">Bảng phối màu Gradient phổ biến</span>
+                                <span class="text-[11px] text-slate-400">Nhấn để áp dụng nhanh</span>
+                            </div>
+                            <div id="gradientPresetsGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                                <!-- Các nút preset sẽ được sinh bằng JS tùy theo target & số màu -->
+                            </div>
+                        </div>
+
+                        <!-- Tùy chỉnh từng màu chi tiết (Màu 1, Màu 2, Màu 3) -->
+                        <div id="colorPickersGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-slate-200/70">
+                            <!-- Màu 1 -->
+                            <div id="colorSlot1" class="bg-white p-2.5 rounded-xl border border-slate-200">
+                                <span class="block text-[11px] font-semibold text-slate-500 mb-1.5">Màu chính (1)</span>
+                                <div class="flex items-center gap-2">
+                                    <input type="color" id="c1Picker" value="#4f46e5" class="w-8 h-8 rounded-lg border border-slate-300 cursor-pointer p-0.5 bg-white shrink-0">
+                                    <input type="text" id="c1Hex" value="#4F46E5" maxlength="7" class="w-full rounded-lg border border-slate-200 px-2 py-1 text-xs font-mono uppercase text-slate-800 focus:border-indigo-500 outline-none">
+                                </div>
+                            </div>
+                            <!-- Màu 2 -->
+                            <div id="colorSlot2" class="bg-white p-2.5 rounded-xl border border-slate-200">
+                                <span class="block text-[11px] font-semibold text-slate-500 mb-1.5">Màu chuyển (2)</span>
+                                <div class="flex items-center gap-2">
+                                    <input type="color" id="c2Picker" value="#ec4899" class="w-8 h-8 rounded-lg border border-slate-300 cursor-pointer p-0.5 bg-white shrink-0">
+                                    <input type="text" id="c2Hex" value="#EC4899" maxlength="7" class="w-full rounded-lg border border-slate-200 px-2 py-1 text-xs font-mono uppercase text-slate-800 focus:border-indigo-500 outline-none">
+                                </div>
+                            </div>
+                            <!-- Màu 3 -->
+                            <div id="colorSlot3" class="bg-white p-2.5 rounded-xl border border-slate-200">
+                                <span class="block text-[11px] font-semibold text-slate-500 mb-1.5">Màu điểm (3)</span>
+                                <div class="flex items-center gap-2">
+                                    <input type="color" id="c3Picker" value="#f59e0b" class="w-8 h-8 rounded-lg border border-slate-300 cursor-pointer p-0.5 bg-white shrink-0">
+                                    <input type="text" id="c3Hex" value="#F59E0B" maxlength="7" class="w-full rounded-lg border border-slate-200 px-2 py-1 text-xs font-mono uppercase text-slate-800 focus:border-indigo-500 outline-none">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. Đường viền bao ngoài mã QR -->
+                <div class="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-slate-200/80 space-y-4">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-7 h-7 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold text-sm">4</span>
+                        <h2 class="text-base font-semibold text-slate-900">Đường viền bao ngoài mã QR</h2>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div>
+                            <label for="borderStyle" class="block text-sm font-medium text-slate-700 mb-1.5">Loại đường viền</label>
+                            <select id="borderStyle" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900 bg-white focus:border-indigo-500 outline-none">
+                                <option value="none">Không có viền</option>
+                                <option value="solid" selected>Viền liền (Solid)</option>
+                                <option value="dashed">Viền đứt nét (Dashed)</option>
+                                <option value="dotted">Viền chấm bi (Dotted)</option>
+                                <option value="double">Viền đôi sang trọng (Double)</option>
+                                <option value="groove">Viền nổi 3D (Groove)</option>
+                                <option value="corner-accent">Viền nhấn 4 góc (Corner Accent)</option>
+                            </select>
                         </div>
 
                         <div>
                             <div class="flex justify-between items-center mb-1.5">
-                                <label class="text-sm font-medium text-slate-700">Màu nền (Hậu cảnh)</label>
-                                <label class="inline-flex items-center cursor-pointer text-xs text-slate-600">
-                                    <input type="checkbox" id="transparentBg" class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 mr-1.5">
-                                    Nền trong suốt
-                                </label>
+                                <label for="borderWidth" class="text-sm font-medium text-slate-700">Độ dày viền</label>
+                                <span id="borderWidthVal" class="text-xs font-semibold bg-slate-100 text-slate-700 px-2 py-0.5 rounded-md">6 px</span>
                             </div>
-                            <div id="bgColorWrapper" class="flex items-center gap-2.5 transition-opacity">
-                                <input type="color" id="bgColor" value="#ffffff" class="w-11 h-10 rounded-lg border border-slate-300 cursor-pointer p-0.5 bg-white">
-                                <input type="text" id="bgColorHex" value="#FFFFFF" maxlength="7" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-mono uppercase text-slate-800 focus:border-indigo-500 outline-none">
+                            <input type="range" id="borderWidth" min="1" max="24" step="1" value="6" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-600">
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between items-center mb-1.5">
+                                <label for="borderRadius" class="text-sm font-medium text-slate-700">Bo góc khung viền</label>
+                                <span id="borderRadiusVal" class="text-xs font-semibold bg-slate-100 text-slate-700 px-2 py-0.5 rounded-md">24 px</span>
                             </div>
+                            <input type="range" id="borderRadius" min="0" max="64" step="2" value="24" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-600">
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-500">
+                        <i class="fa-solid fa-palette text-indigo-500 mr-1"></i>
+                        Để đổi màu đơn sắc hoặc Gradient 2–3 màu cho đường viền, hãy chọn tab <strong>Đường viền</strong> ở mục số 3 phía trên.
+                    </p>
+                </div>
+
+                <!-- 5. Văn bản bên dưới mã QR & Chọn Font -->
+                <div class="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-slate-200/80 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-7 h-7 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold text-sm">5</span>
+                            <h2 class="text-base font-semibold text-slate-900">Dòng văn bản bên dưới mã QR</h2>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" id="enableCaption" class="sr-only peer" checked>
+                            <div class="w-11 h-6 bg-slate-200 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-indigo-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-600"></div>
+                            <span class="ml-2 text-sm font-medium text-slate-700">Hiển thị</span>
+                        </label>
+                    </div>
+
+                    <div id="captionOptionsPanel" class="space-y-4 pt-2 border-t border-slate-100">
+                        <div>
+                            <label for="captionText" class="block text-sm font-medium text-slate-700 mb-1.5">Nội dung dòng chữ bên dưới</label>
+                            <input type="text" id="captionText" value="QUÉT MÃ ĐỂ TRẢI NGHIỆM" maxlength="60" placeholder="VD: QUÉT MÃ ĐỂ THANH TOÁN, WIFI MIỄN PHÍ..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none">
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div>
+                                <label for="captionFont" class="block text-xs font-semibold text-slate-700 mb-1.5">Kiểu Font chữ</label>
+                                <select id="captionFont" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900 bg-white focus:border-indigo-500 outline-none">
+                                    <option value="'Be Vietnam Pro', sans-serif" selected>Be Vietnam Pro (Hiện đại)</option>
+                                    <option value="'Montserrat', sans-serif">Montserrat (Trẻ trung, nổi bật)</option>
+                                    <option value="'Inter', sans-serif">Inter (Gọn gàng, chuẩn nét)</option>
+                                    <option value="'Playfair Display', serif">Playfair Display (Sang trọng, cổ điển)</option>
+                                    <option value="'JetBrains Mono', monospace">JetBrains Mono (Kỹ thuật, mã số)</option>
+                                    <option value="'Pacifico', cursive">Pacifico (Nét cọ mềm mại)</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between items-center mb-1.5">
+                                    <label for="captionSize" class="text-xs font-semibold text-slate-700">Cỡ chữ</label>
+                                    <span id="captionSizeVal" class="text-xs font-mono text-indigo-600">16 px</span>
+                                </div>
+                                <input type="range" id="captionSize" min="11" max="34" step="1" value="16" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-600 mt-2">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1.5">Màu chữ</label>
+                                <div class="flex items-center gap-2">
+                                    <input type="color" id="captionColor" value="#0f172a" class="w-9 h-9 rounded-lg border border-slate-300 cursor-pointer p-0.5 bg-white">
+                                    <input type="text" id="captionColorHex" value="#0F172A" maxlength="7" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-mono uppercase text-slate-800 focus:border-indigo-500 outline-none">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-4 pt-1">
+                            <label class="inline-flex items-center cursor-pointer text-xs font-medium text-slate-700">
+                                <input type="checkbox" id="captionBold" class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 mr-1.5" checked>
+                                Chữ đậm (Bold)
+                            </label>
+                            <label class="inline-flex items-center cursor-pointer text-xs font-medium text-slate-700">
+                                <input type="checkbox" id="captionItalic" class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 mr-1.5">
+                                Chữ nghiêng (Italic)
+                            </label>
                         </div>
                     </div>
                 </div>
 
-                <!-- 4. Tùy chọn Logo ở giữa (Chữ hoặc Tải ảnh lên) -->
+                <!-- 6. Tùy chọn Logo ở giữa (Chữ hoặc Tải ảnh lên) -->
                 <div class="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-slate-200/80">
                     <div class="flex items-center justify-between mb-4">
                         <div class="flex items-center gap-2.5">
-                            <span class="w-7 h-7 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold text-sm">4</span>
+                            <span class="w-7 h-7 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold text-sm">6</span>
                             <h2 class="text-base font-semibold text-slate-900">Logo ở giữa (Tùy chọn)</h2>
                         </div>
                         <label class="relative inline-flex items-center cursor-pointer">
@@ -323,11 +519,9 @@
 
                         <!-- Khu vực cấu hình Logo Ảnh -->
                         <div id="logoImageSection" class="space-y-4">
-                            <!-- Vùng kéo thả / Chọn tệp ảnh -->
                             <div id="dropZone" class="border-2 border-dashed border-slate-300 hover:border-indigo-500 rounded-xl p-4 text-center transition-colors cursor-pointer bg-slate-50/70 hover:bg-indigo-50/30 relative">
                                 <input type="file" id="logoFileInput" accept="image/png, image/jpeg, image/webp, image/svg+xml" class="hidden">
                                 
-                                <!-- Trạng thái chưa có ảnh -->
                                 <div id="uploadPrompt" class="py-2 space-y-1.5">
                                     <div class="w-10 h-10 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center mx-auto">
                                         <i class="fa-solid fa-cloud-arrow-up text-lg"></i>
@@ -336,7 +530,6 @@
                                     <p class="text-xs text-slate-500">Hỗ trợ PNG, JPG, WEBP, SVG • Tự động cắt vuông & nén tối ưu</p>
                                 </div>
 
-                                <!-- Trạng thái đã tải ảnh lên -->
                                 <div id="uploadedPreviewBox" class="hidden flex items-center justify-between gap-3 text-left">
                                     <div class="flex items-center gap-3 min-w-0">
                                         <div class="w-14 h-14 rounded-xl border border-slate-200 p-1 bg-white shrink-0 flex items-center justify-center overflow-hidden shadow-xs" style="background-image: radial-gradient(#cbd5e1 1px, transparent 1px); background-size: 8px 8px;">
@@ -344,8 +537,8 @@
                                         </div>
                                         <div class="min-w-0">
                                             <p id="logoFileName" class="text-sm font-semibold text-slate-800 truncate">logo.png</p>
-                                            <p id="logoProcessStats" class="text-xs text-emerald-600 font-medium mt-0.5">Đã cắt vuông 256×256px • Nén ~18KB</p>
-                                            <button type="button" id="changeLogoBtn" class="text-xs text-indigo-600 hover:underline font-medium mt-1 cursor-pointer">Đổi ảnh khác</button>
+                                            <p id="logoProcessStats" class="text-xs text-emerald-600 font-medium mt-0.5">Đã cắt vuông 256×256px</p>
+                                            <span class="text-xs text-indigo-600 hover:underline font-medium mt-1 inline-block">Đổi ảnh khác</span>
                                         </div>
                                     </div>
                                     <button type="button" id="removeLogoBtn" title="Xóa ảnh" class="p-2 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors cursor-pointer">
@@ -354,9 +547,7 @@
                                 </div>
                             </div>
 
-                            <!-- Tùy chỉnh xử lý ảnh: Màu nền, Bo góc, Khoảng đệm -->
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-50 p-3.5 rounded-xl border border-slate-200/70">
-                                <!-- Đổi màu nền ảnh -->
                                 <div>
                                     <div class="flex justify-between items-center mb-1.5">
                                         <label class="text-xs font-semibold text-slate-700">Màu nền Logo</label>
@@ -371,7 +562,6 @@
                                     </div>
                                 </div>
 
-                                <!-- Hình dáng khung cắt -->
                                 <div>
                                     <label for="imgCropShape" class="block text-xs font-semibold text-slate-700 mb-1.5">Khung cắt tự động</label>
                                     <select id="imgCropShape" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-medium text-slate-800 bg-white focus:border-indigo-500 outline-none">
@@ -381,7 +571,6 @@
                                     </select>
                                 </div>
 
-                                <!-- Khoảng đệm (Padding) bên trong khung nền -->
                                 <div>
                                     <div class="flex justify-between items-center mb-1">
                                         <label for="imgPadding" class="text-xs font-semibold text-slate-700">Đệm viền nền</label>
@@ -390,7 +579,6 @@
                                     <input type="range" id="imgPadding" min="0" max="30" step="2" value="12" class="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-600">
                                 </div>
 
-                                <!-- Chất lượng nén -->
                                 <div>
                                     <div class="flex justify-between items-center mb-1">
                                         <label for="imgQuality" class="text-xs font-semibold text-slate-700">Mức nén tối ưu</label>
@@ -401,7 +589,7 @@
                             </div>
                         </div>
 
-                        <!-- Khu vực cấu hình Logo Chữ (Giữ nguyên từ phiên bản trước) -->
+                        <!-- Khu vực cấu hình Logo Chữ -->
                         <div id="logoTextSection" class="hidden space-y-4">
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <div>
@@ -463,10 +651,14 @@
                         </span>
                     </div>
 
-                    <!-- Khung chứa QR Code -->
-                    <div class="w-full aspect-square max-w-[320px] rounded-2xl border-2 border-dashed border-slate-200 flex items-center justify-center p-4 relative overflow-hidden" style="background-image: radial-gradient(#cbd5e1 1px, transparent 1px); background-size: 12px 12px; background-color: #f8fafc;">
-                        <div id="qrCanvasContainer" class="flex items-center justify-center max-w-full max-h-full shadow-sm rounded-lg overflow-hidden transition-transform duration-200">
-                            <!-- QR Code sẽ được render vào đây -->
+                    <!-- Khung sân khấu xem trước (có lưới dot để dễ nhận biết vùng trong suốt) -->
+                    <div class="w-full min-h-[340px] rounded-2xl border-2 border-dashed border-slate-200 flex items-center justify-center p-5 relative overflow-hidden" style="background-image: radial-gradient(#cbd5e1 1px, transparent 1px); background-size: 12px 12px; background-color: #f8fafc;">
+                        <!-- Vùng thẻ QR hoàn chỉnh (Bao gồm Viền ngoài + Nền + QR + Nhãn chữ dưới) -->
+                        <div id="qrComposedCard" class="flex flex-col items-center justify-center transition-all duration-200 max-w-full">
+                            <div id="qrCanvasContainer" class="flex items-center justify-center max-w-full">
+                                <!-- QR Code sẽ được render vào đây -->
+                            </div>
+                            <div id="qrBottomCaption" class="text-center break-words max-w-full select-none"></div>
                         </div>
                     </div>
 
@@ -486,14 +678,14 @@
                         <div class="flex items-center justify-between gap-3">
                             <label for="fileFormat" class="text-sm font-medium text-slate-700 whitespace-nowrap">Loại file tạo:</label>
                             <select id="fileFormat" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-semibold text-slate-800 bg-slate-50 focus:bg-white focus:border-indigo-500 outline-none">
-                                <option value="png">PNG (Ảnh chuẩn, hỗ trợ trong suốt)</option>
-                                <option value="jpeg">JPG / JPEG (Ảnh nhẹ, nền đặc)</option>
-                                <option value="webp">WEBP (Ảnh web hiện đại)</option>
-                                <option value="svg">SVG (Vector sắc nét mọi kích thước)</option>
+                                <option value="png">PNG (Đầy đủ viền, chữ & trong suốt)</option>
+                                <option value="jpeg">JPG / JPEG (Đầy đủ viền & chữ, nền đặc)</option>
+                                <option value="webp">WEBP (Đầy đủ viền & chữ, nén tốt)</option>
+                                <option value="svg">SVG (Vector lõi QR sắc nét)</option>
                             </select>
                         </div>
 
-                        <button id="downloadBtn" class="w-full py-3.5 px-5 bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-semibold rounded-xl shadow-md shadow-indigo-200 transition-all flex items-center justify-center gap-2 text-base cursor-pointer">
+                        <button id="downloadBtn" type="button" class="w-full py-3.5 px-5 bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-semibold rounded-xl shadow-md shadow-indigo-200 transition-all flex items-center justify-center gap-2 text-base cursor-pointer">
                             <i class="fa-solid fa-download"></i>
                             <span>Tải xuống Mã QR</span>
                         </button>
@@ -511,22 +703,81 @@
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {
+            // Danh sách bảng phối màu Gradient phổ biến (2 màu và 3 màu)
+            const GRADIENT_PRESETS = {
+                twoColor: [
+                    { name: 'Hoàng hôn tím hồng', colors: ['#6366f1', '#ec4899'] },
+                    { name: 'Đại dương xanh ngọc', colors: ['#0284c7', '#14b8a6'] },
+                    { name: 'Bình minh cam đỏ', colors: ['#f97316', '#ef4444'] },
+                    { name: 'Rừng xanh rực rỡ', colors: ['#059669', '#a3e635'] },
+                    { name: 'Hoàng gia tím đậm', colors: ['#4f46e5', '#9333ea'] },
+                    { name: 'Đêm huyền bí', colors: ['#0f172a', '#3b82f6'] }
+                ],
+                threeColor: [
+                    { name: 'Cầu vồng hiện đại', colors: ['#4f46e5', '#ec4899', '#f59e0b'] },
+                    { name: 'Nhiệt đới rực rỡ', colors: ['#06b6d4', '#10b981', '#eab308'] },
+                    { name: 'Lửa hoàng hôn', colors: ['#ef4444', '#f97316', '#facc15'] },
+                    { name: 'Aurora phương Bắc', colors: ['#8b5cf6', '#06b6d4', '#34d399'] },
+                    { name: 'Berry ngọt ngào', colors: ['#db2777', '#9333ea', '#3b82f6'] },
+                    { name: 'Ánh kim sang trọng', colors: ['#b45309', '#f59e0b', '#fef08a'] }
+                ],
+                bgTwoColor: [
+                    { name: 'Sương mai xanh nhạt', colors: ['#eff6ff', '#f0fdf4'] },
+                    { name: 'Hồng phấn dịu dàng', colors: ['#fdf2f8', '#eef2ff'] },
+                    { name: 'Nắng ấm nhẹ nhàng', colors: ['#fffbeb', '#fff1f2'] },
+                    { name: 'Bạc hà tươi mát', colors: ['#ecfeff', '#f0fdfa'] },
+                    { name: 'Tím lavender nhạt', colors: ['#f5f3ff', '#fae8ff'] },
+                    { name: 'Xám tro tinh tế', colors: ['#f8fafc', '#e2e8f0'] }
+                ],
+                bgThreeColor: [
+                    { name: 'Pastel cầu vồng', colors: ['#fce7f3', '#e0e7ff', '#dcfce7'] },
+                    { name: 'Bình minh pastel', colors: ['#ffedd5', '#fef9c3', '#fce7f3'] },
+                    { name: 'Biển ngọc pastel', colors: ['#cffafe', '#dbeafe', '#ede9fe'] },
+                    { name: 'Mùa xuân dịu êm', colors: ['#dcfce7', '#ecfccb', '#fef9c3'] },
+                    { name: 'Mây trời nhẹ bay', colors: ['#f1f5f9', '#e0f2fe', '#fae8ff'] },
+                    { name: 'Ánh trăng vàng nhạt', colors: ['#fefce8', '#ffedd5', '#f3e8ff'] }
+                ]
+            };
+
             // Trạng thái ứng dụng
             const state = {
-                currentMode: 'url', // 'url' | 'text' | 'wifi' | 'email' | 'vcard'
-                logoType: 'image',  // 'image' | 'text'
-                rawLogoImage: null, // Đối tượng HTMLImageElement gốc sau khi tải lên
+                currentMode: 'url',
+                logoType: 'image',
+                rawLogoImage: null,
                 rawLogoName: '',
-                processedLogoDataUrl: undefined
+                processedLogoDataUrl: undefined,
+                activeColorTarget: 'dots', // 'dots' | 'bg' | 'border'
+                styles: {
+                    dots: {
+                        mode: 'gradient2', // 'solid' | 'gradient2' | 'gradient3'
+                        dir: 'linear-135',
+                        c1: '#4f46e5',
+                        c2: '#ec4899',
+                        c3: '#f59e0b'
+                    },
+                    bg: {
+                        mode: 'solid',
+                        dir: 'linear-135',
+                        c1: '#ffffff',
+                        c2: '#f1f5f9',
+                        c3: '#e0e7ff',
+                        transparent: false
+                    },
+                    border: {
+                        mode: 'gradient2',
+                        dir: 'linear-135',
+                        c1: '#4f46e5',
+                        c2: '#ec4899',
+                        c3: '#f59e0b'
+                    }
+                }
             };
 
             // Khai báo các phần tử DOM
             const els = {
-                // Tabs & Panels
                 modeTabs: document.querySelectorAll('.mode-tab'),
                 modePanels: document.querySelectorAll('.mode-panel'),
-                
-                // Inputs theo chế độ
+
                 inputUrl: document.getElementById('inputUrl'),
                 inputText: document.getElementById('inputText'),
                 wifiSsid: document.getElementById('wifiSsid'),
@@ -547,25 +798,55 @@
                 vcardUrl: document.getElementById('vcardUrl'),
                 vcardAddress: document.getElementById('vcardAddress'),
 
-                // Thông tin hiển thị dữ liệu
                 charCount: document.getElementById('charCount'),
                 encodedPreview: document.getElementById('encodedPreview'),
 
-                // Thông số kỹ thuật & màu sắc
                 qrSize: document.getElementById('qrSize'),
                 qrSizeVal: document.getElementById('qrSizeVal'),
                 qrEcc: document.getElementById('qrEcc'),
                 dotStyle: document.getElementById('dotStyle'),
                 qrMargin: document.getElementById('qrMargin'),
                 qrMarginVal: document.getElementById('qrMarginVal'),
-                fgColor: document.getElementById('fgColor'),
-                fgColorHex: document.getElementById('fgColorHex'),
-                bgColor: document.getElementById('bgColor'),
-                bgColorHex: document.getElementById('bgColorHex'),
-                transparentBg: document.getElementById('transparentBg'),
-                bgColorWrapper: document.getElementById('bgColorWrapper'),
 
-                // Logo chung
+                // Màu sắc & Gradient
+                colorTargetBtns: document.querySelectorAll('.color-target-btn'),
+                colorModeSelect: document.getElementById('colorModeSelect'),
+                gradientDirGroup: document.getElementById('gradientDirGroup'),
+                gradientDirSelect: document.getElementById('gradientDirSelect'),
+                bgTransparentRow: document.getElementById('bgTransparentRow'),
+                transparentBg: document.getElementById('transparentBg'),
+                gradientPresetsSection: document.getElementById('gradientPresetsSection'),
+                gradientPresetsGrid: document.getElementById('gradientPresetsGrid'),
+                colorSlot1: document.getElementById('colorSlot1'),
+                colorSlot2: document.getElementById('colorSlot2'),
+                colorSlot3: document.getElementById('colorSlot3'),
+                c1Picker: document.getElementById('c1Picker'),
+                c1Hex: document.getElementById('c1Hex'),
+                c2Picker: document.getElementById('c2Picker'),
+                c2Hex: document.getElementById('c2Hex'),
+                c3Picker: document.getElementById('c3Picker'),
+                c3Hex: document.getElementById('c3Hex'),
+
+                // Đường viền bao ngoài
+                borderStyle: document.getElementById('borderStyle'),
+                borderWidth: document.getElementById('borderWidth'),
+                borderWidthVal: document.getElementById('borderWidthVal'),
+                borderRadius: document.getElementById('borderRadius'),
+                borderRadiusVal: document.getElementById('borderRadiusVal'),
+
+                // Văn bản bên dưới mã QR
+                enableCaption: document.getElementById('enableCaption'),
+                captionOptionsPanel: document.getElementById('captionOptionsPanel'),
+                captionText: document.getElementById('captionText'),
+                captionFont: document.getElementById('captionFont'),
+                captionSize: document.getElementById('captionSize'),
+                captionSizeVal: document.getElementById('captionSizeVal'),
+                captionColor: document.getElementById('captionColor'),
+                captionColorHex: document.getElementById('captionColorHex'),
+                captionBold: document.getElementById('captionBold'),
+                captionItalic: document.getElementById('captionItalic'),
+
+                // Logo
                 enableLogo: document.getElementById('enableLogo'),
                 logoOptionsPanel: document.getElementById('logoOptionsPanel'),
                 logoTypeBtns: document.querySelectorAll('.logo-type-btn'),
@@ -573,8 +854,6 @@
                 logoTextSection: document.getElementById('logoTextSection'),
                 logoSizeRatio: document.getElementById('logoSizeRatio'),
                 logoSizeVal: document.getElementById('logoSizeVal'),
-
-                // Logo ảnh (Upload, Crop, Compress, Background)
                 dropZone: document.getElementById('dropZone'),
                 logoFileInput: document.getElementById('logoFileInput'),
                 uploadPrompt: document.getElementById('uploadPrompt'),
@@ -582,7 +861,6 @@
                 processedLogoThumb: document.getElementById('processedLogoThumb'),
                 logoFileName: document.getElementById('logoFileName'),
                 logoProcessStats: document.getElementById('logoProcessStats'),
-                changeLogoBtn: document.getElementById('changeLogoBtn'),
                 removeLogoBtn: document.getElementById('removeLogoBtn'),
                 imgTransparentBg: document.getElementById('imgTransparentBg'),
                 imgBgColorControl: document.getElementById('imgBgColorControl'),
@@ -593,8 +871,6 @@
                 imgPaddingVal: document.getElementById('imgPaddingVal'),
                 imgQuality: document.getElementById('imgQuality'),
                 imgQualityVal: document.getElementById('imgQualityVal'),
-
-                // Logo chữ
                 logoText: document.getElementById('logoText'),
                 logoShape: document.getElementById('logoShape'),
                 logoTextColor: document.getElementById('logoTextColor'),
@@ -604,7 +880,9 @@
 
                 // Xem trước & Xuất file
                 previewBadge: document.getElementById('previewBadge'),
+                qrComposedCard: document.getElementById('qrComposedCard'),
                 qrCanvasContainer: document.getElementById('qrCanvasContainer'),
+                qrBottomCaption: document.getElementById('qrBottomCaption'),
                 fileFormat: document.getElementById('fileFormat'),
                 downloadBtn: document.getElementById('downloadBtn'),
                 resetBtn: document.getElementById('resetBtn'),
@@ -612,35 +890,192 @@
                 toastText: document.getElementById('toastText')
             };
 
-            // Hàm hiển thị thông báo Toast
             let toastTimeout;
             function showToast(msg) {
                 els.toastText.textContent = msg;
-                els.toastMessage.classList.remove('translate-y-20', 'opacity-0');
+                els.toastMessage.classList.remove('translate-y-24', 'opacity-0');
                 clearTimeout(toastTimeout);
                 toastTimeout = setTimeout(() => {
-                    els.toastMessage.classList.add('translate-y-20', 'opacity-0');
+                    els.toastMessage.classList.add('translate-y-24', 'opacity-0');
                 }, 3200);
             }
 
             /**
-             * Hàm thoát ký tự đặc biệt theo chuẩn Wi-Fi QR Code (ESCAPE \ ; , : ")
+             * Chuyển đổi cấu hình màu (solid / gradient2 / gradient3) sang chuỗi CSS gradient hoặc màu đơn
              */
+            function getCssPaint(styleObj) {
+                if (!styleObj) return '#0f172a';
+                if (styleObj.mode === 'solid') {
+                    return styleObj.c1;
+                }
+                const stops = styleObj.mode === 'gradient3'
+                    ? `${styleObj.c1} 0%, ${styleObj.c2} 50%, ${styleObj.c3} 100%`
+                    : `${styleObj.c1} 0%, ${styleObj.c2} 100%`;
+
+                switch (styleObj.dir) {
+                    case 'linear-45':
+                        return `linear-gradient(45deg, ${stops})`;
+                    case 'linear-90':
+                        return `linear-gradient(90deg, ${stops})`;
+                    case 'linear-180':
+                        return `linear-gradient(180deg, ${stops})`;
+                    case 'radial':
+                        return `radial-gradient(circle, ${stops})`;
+                    case 'linear-135':
+                    default:
+                        return `linear-gradient(135deg, ${stops})`;
+                }
+            }
+
+            /**
+             * Chuyển đổi cấu hình màu sang định dạng gradient của thư viện qr-code-styling
+             */
+            function getQrStylingColorConfig(styleObj) {
+                if (styleObj.mode === 'solid') {
+                    return {
+                        color: styleObj.c1,
+                        gradient: undefined
+                    };
+                }
+
+                const isRadial = styleObj.dir === 'radial';
+                let rotation = Math.PI / 4; // 45deg mặc định cho 135deg CSS vector
+                if (styleObj.dir === 'linear-45') rotation = -Math.PI / 4;
+                else if (styleObj.dir === 'linear-90') rotation = Math.PI / 2;
+                else if (styleObj.dir === 'linear-180') rotation = Math.PI;
+                else if (styleObj.dir === 'linear-135') rotation = Math.PI / 4;
+
+                const colorStops = styleObj.mode === 'gradient3'
+                    ? [
+                        { offset: 0, color: styleObj.c1 },
+                        { offset: 0.5, color: styleObj.c2 },
+                        { offset: 1, color: styleObj.c3 }
+                    ]
+                    : [
+                        { offset: 0, color: styleObj.c1 },
+                        { offset: 1, color: styleObj.c2 }
+                    ];
+
+                return {
+                    color: undefined,
+                    gradient: {
+                        type: isRadial ? 'radial' : 'linear',
+                        rotation: rotation,
+                        colorStops: colorStops
+                    }
+                };
+            }
+
+            /**
+             * Đồng bộ giao diện bảng chọn màu (mục 3) theo đối tượng đang chọn (dots / bg / border)
+             */
+            function syncColorEditorUI() {
+                const target = state.activeColorTarget;
+                const cfg = state.styles[target];
+
+                els.colorModeSelect.value = cfg.mode;
+                els.gradientDirSelect.value = cfg.dir;
+
+                els.c1Picker.value = cfg.c1;
+                els.c1Hex.value = cfg.c1.toUpperCase();
+                els.c2Picker.value = cfg.c2;
+                els.c2Hex.value = cfg.c2.toUpperCase();
+                els.c3Picker.value = cfg.c3;
+                els.c3Hex.value = cfg.c3.toUpperCase();
+
+                // Hiển thị checkbox nền trong suốt khi đang ở tab Màu nền
+                if (target === 'bg') {
+                    els.bgTransparentRow.classList.remove('hidden');
+                    els.transparentBg.checked = !!state.styles.bg.transparent;
+                } else {
+                    els.bgTransparentRow.classList.add('hidden');
+                }
+
+                const isBgTransparent = target === 'bg' && state.styles.bg.transparent;
+
+                // Ẩn/hiện slot màu 2 & 3 và hướng gradient tùy theo chế độ solid / gradient2 / gradient3
+                if (cfg.mode === 'solid') {
+                    els.colorSlot2.classList.add('hidden');
+                    els.colorSlot3.classList.add('hidden');
+                    els.gradientDirGroup.classList.add('opacity-40', 'pointer-events-none');
+                    els.gradientPresetsSection.classList.add('hidden');
+                } else if (cfg.mode === 'gradient2') {
+                    els.colorSlot2.classList.remove('hidden');
+                    els.colorSlot3.classList.add('hidden');
+                    els.gradientDirGroup.classList.remove('opacity-40', 'pointer-events-none');
+                    els.gradientPresetsSection.classList.remove('hidden');
+                } else {
+                    els.colorSlot2.classList.remove('hidden');
+                    els.colorSlot3.classList.remove('hidden');
+                    els.gradientDirGroup.classList.remove('opacity-40', 'pointer-events-none');
+                    els.gradientPresetsSection.classList.remove('hidden');
+                }
+
+                if (isBgTransparent) {
+                    els.colorModeSelect.closest('div').classList.add('opacity-40', 'pointer-events-none');
+                    els.gradientDirGroup.classList.add('opacity-40', 'pointer-events-none');
+                    els.gradientPresetsSection.classList.add('hidden');
+                    els.colorSlot1.classList.add('opacity-40', 'pointer-events-none');
+                    els.colorSlot2.classList.add('opacity-40', 'pointer-events-none');
+                    els.colorSlot3.classList.add('opacity-40', 'pointer-events-none');
+                } else {
+                    els.colorModeSelect.closest('div').classList.remove('opacity-40', 'pointer-events-none');
+                    els.colorSlot1.classList.remove('opacity-40', 'pointer-events-none');
+                    els.colorSlot2.classList.remove('opacity-40', 'pointer-events-none');
+                    els.colorSlot3.classList.remove('opacity-40', 'pointer-events-none');
+                }
+
+                renderGradientPresets();
+            }
+
+            /**
+             * Render các mẫu Gradient phổ biến (2 màu hoặc 3 màu) phù hợp với từng đối tượng
+             */
+            function renderGradientPresets() {
+                const target = state.activeColorTarget;
+                const mode = state.styles[target].mode;
+                if (mode !== 'gradient2' && mode !== 'gradient3') return;
+
+                let list;
+                if (target === 'bg') {
+                    list = mode === 'gradient3' ? GRADIENT_PRESETS.bgThreeColor : GRADIENT_PRESETS.bgTwoColor;
+                } else {
+                    list = mode === 'gradient3' ? GRADIENT_PRESETS.threeColor : GRADIENT_PRESETS.twoColor;
+                }
+
+                els.gradientPresetsGrid.innerHTML = '';
+                list.forEach(preset => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    const bgCss = `linear-gradient(90deg, ${preset.colors.join(', ')})`;
+                    btn.className = 'group flex items-center gap-2 p-1.5 rounded-xl border border-slate-200 bg-white hover:border-indigo-400 hover:shadow-xs transition-all text-left cursor-pointer';
+                    btn.innerHTML = `
+                        <span class="w-7 h-7 rounded-lg shrink-0 shadow-inner border border-black/5" style="background: ${bgCss};"></span>
+                        <span class="text-[11px] font-medium text-slate-700 group-hover:text-indigo-700 leading-tight line-clamp-2">${preset.name}</span>
+                    `;
+                    btn.addEventListener('click', () => {
+                        const s = state.styles[target];
+                        s.c1 = preset.colors[0];
+                        s.c2 = preset.colors[1];
+                        if (preset.colors[2]) s.c3 = preset.colors[2];
+                        syncColorEditorUI();
+                        updateQRCode();
+                        showToast(`Đã áp dụng gradient "${preset.name}"`);
+                    });
+                    els.gradientPresetsGrid.appendChild(btn);
+                });
+            }
+
             function escapeWifiString(str) {
                 return str.replace(/([\\;,:"])/g, '\\$1');
             }
 
-            /**
-             * Tổng hợp chuỗi dữ liệu chuẩn xác dựa trên chế độ đang chọn
-             */
             function buildQRPayload() {
                 switch (state.currentMode) {
-                    case 'url': {
+                    case 'url':
                         return els.inputUrl.value.trim() || 'https://example.com';
-                    }
-                    case 'text': {
+                    case 'text':
                         return els.inputText.value || ' ';
-                    }
                     case 'wifi': {
                         const ssid = escapeWifiString(els.wifiSsid.value.trim());
                         const enc = els.wifiEncryption.value;
@@ -654,7 +1089,6 @@
                         const subject = els.emailSubject.value.trim();
                         const body = els.emailBody.value.trim();
                         if (!to && !subject && !body) return 'mailto:example@domain.com';
-                        
                         const params = [];
                         if (subject) params.push(`subject=${encodeURIComponent(subject)}`);
                         if (body) params.push(`body=${encodeURIComponent(body)}`);
@@ -670,7 +1104,6 @@
                         const title = els.vcardTitle.value.trim();
                         const url = els.vcardUrl.value.trim();
                         const adr = els.vcardAddress.value.trim();
-
                         const lines = [
                             'BEGIN:VCARD',
                             'VERSION:3.0',
@@ -691,20 +1124,13 @@
                 }
             }
 
-            /**
-             * Xử lý ảnh Logo tải lên:
-             * 1. Tự động cắt (Auto-crop) theo tâm thành hình vuông 1:1
-             * 2. Đổ màu nền (hoặc giữ trong suốt) & bo khung (Tròn / Bo góc / Vuông)
-             * 3. Thay đổi kích thước chuẩn (256x256px) và nén dung lượng
-             */
             function processUploadedLogoImage() {
                 if (!state.rawLogoImage) {
                     state.processedLogoDataUrl = undefined;
                     return undefined;
                 }
-
                 const img = state.rawLogoImage;
-                const targetSize = 256; // Kích thước chuẩn tối ưu cho Logo QR
+                const targetSize = 256;
                 const canvas = document.createElement('canvas');
                 canvas.width = targetSize;
                 canvas.height = targetSize;
@@ -716,10 +1142,7 @@
                 const paddingPercent = parseInt(els.imgPadding.value, 10) / 100;
                 const quality = parseInt(els.imgQuality.value, 10) / 100;
 
-                // Xóa sạch canvas
                 ctx.clearRect(0, 0, targetSize, targetSize);
-
-                // Tạo đường cắt (Clipping path) cho toàn bộ khung logo
                 ctx.save();
                 ctx.beginPath();
                 if (shape === 'circle') {
@@ -731,70 +1154,50 @@
                 }
                 ctx.clip();
 
-                // Đổ màu nền nếu không chọn nền trong suốt
                 if (!isTransparent) {
                     ctx.fillStyle = bgColor;
                     ctx.fillRect(0, 0, targetSize, targetSize);
                 }
 
-                // Tính toán vùng cắt trung tâm (Center-crop 1:1) từ ảnh gốc
                 const srcW = img.naturalWidth || img.width;
                 const srcH = img.naturalHeight || img.height;
                 const minSide = Math.min(srcW, srcH);
                 const sx = (srcW - minSide) / 2;
                 const sy = (srcH - minSide) / 2;
-
-                // Tính toán vùng vẽ bên trong sau khi trừ padding
                 const padPx = targetSize * paddingPercent;
                 const drawSize = targetSize - padPx * 2;
 
-                // Vẽ ảnh đã cắt vuông vào chính giữa
                 ctx.imageSmoothingEnabled = true;
                 ctx.imageSmoothingQuality = 'high';
                 ctx.drawImage(img, sx, sy, minSide, minSide, padPx, padPx, drawSize, drawSize);
                 ctx.restore();
 
-                // Nén ảnh: Nếu nền đặc & chất lượng < 100% có thể xuất WEBP/PNG tối ưu
-                // Dùng image/webp nếu trình duyệt hỗ trợ tốt hoặc image/png để giữ độ trong suốt hoàn hảo
-                let dataUrl;
-                if (isTransparent) {
-                    dataUrl = canvas.toDataURL('image/png');
-                } else {
-                    // Sử dụng WebP với mức nén tùy chỉnh để giảm dung lượng cực tốt mà vẫn sắc nét
-                    dataUrl = canvas.toDataURL('image/webp', quality);
-                }
+                const dataUrl = isTransparent
+                    ? canvas.toDataURL('image/png')
+                    : canvas.toDataURL('image/webp', quality);
 
-                // Tính ước lượng dung lượng sau nén (KB)
                 const sizeInBytes = Math.round((dataUrl.length * 3) / 4);
                 const sizeInKb = Math.max(1, Math.round(sizeInBytes / 1024));
 
-                // Cập nhật UI xem trước ảnh logo đã xử lý
                 els.processedLogoThumb.src = dataUrl;
                 els.logoProcessStats.textContent = `Cắt vuông 256×256px • Đã nén ~${sizeInKb} KB`;
-
                 state.processedLogoDataUrl = dataUrl;
                 return dataUrl;
             }
 
-            /**
-             * Hàm tạo ảnh Logo dạng chữ (Text) bằng HTML5 Canvas động
-             */
             function createTextLogoDataUrl() {
                 const text = els.logoText.value.trim();
                 if (!text) return undefined;
 
                 const canvas = document.createElement('canvas');
                 const ctx = canvas.getContext('2d');
-
                 const fontSize = 84;
-                ctx.font = `800 ${fontSize}px Inter, -apple-system, BlinkMacSystemFont, sans-serif`;
-                const textMetrics = ctx.measureText(text);
-                const textWidth = textMetrics.width;
+                ctx.font = `800 ${fontSize}px 'Be Vietnam Pro', Inter, sans-serif`;
+                const textWidth = ctx.measureText(text).width;
 
                 const shape = els.logoShape.value;
                 const padX = 48;
                 const padY = 36;
-
                 let width = textWidth + padX * 2;
                 let height = fontSize + padY * 2;
 
@@ -809,7 +1212,6 @@
 
                 ctx.fillStyle = els.logoBgColor.value;
                 ctx.beginPath();
-
                 if (shape === 'circle') {
                     ctx.arc(width / 2, height / 2, width / 2, 0, Math.PI * 2);
                 } else if (shape === 'pill') {
@@ -822,10 +1224,10 @@
                 ctx.fill();
 
                 ctx.lineWidth = 10;
-                ctx.strokeStyle = els.transparentBg.checked ? '#ffffff' : els.bgColor.value;
+                ctx.strokeStyle = state.styles.bg.transparent ? '#ffffff' : state.styles.bg.c1;
                 ctx.stroke();
 
-                ctx.font = `800 ${fontSize}px Inter, -apple-system, BlinkMacSystemFont, sans-serif`;
+                ctx.font = `800 ${fontSize}px 'Be Vietnam Pro', Inter, sans-serif`;
                 ctx.fillStyle = els.logoTextColor.value;
                 ctx.textAlign = 'center';
                 ctx.textBaseline = 'middle';
@@ -834,16 +1236,9 @@
                 return canvas.toDataURL('image/png');
             }
 
-            /**
-             * Lấy DataURL của Logo tùy theo trạng thái Bật/Tắt và loại Logo (Ảnh / Chữ)
-             */
             function getActiveLogoDataUrl() {
                 if (!els.enableLogo.checked) return undefined;
-                if (state.logoType === 'image') {
-                    return processUploadedLogoImage();
-                } else {
-                    return createTextLogoDataUrl();
-                }
+                return state.logoType === 'image' ? processUploadedLogoImage() : createTextLogoDataUrl();
             }
 
             // Khởi tạo đối tượng QRCodeStyling
@@ -852,18 +1247,25 @@
                 height: 300,
                 type: "canvas",
                 data: "https://example.com",
-                margin: 10,
+                margin: 12,
                 qrOptions: {
                     typeNumber: 0,
                     mode: 'Byte',
                     errorCorrectionLevel: 'M'
                 },
                 dotsOptions: {
-                    color: "#0f172a",
-                    type: "rounded"
+                    type: "rounded",
+                    gradient: {
+                        type: 'linear',
+                        rotation: Math.PI / 4,
+                        colorStops: [
+                            { offset: 0, color: '#4f46e5' },
+                            { offset: 1, color: '#ec4899' }
+                        ]
+                    }
                 },
                 backgroundOptions: {
-                    color: "#ffffff",
+                    color: "#ffffff"
                 },
                 imageOptions: {
                     crossOrigin: "anonymous",
@@ -874,18 +1276,105 @@
 
             qrCode.append(els.qrCanvasContainer);
 
+            /**
+             * Áp dụng đường viền bao ngoài, màu nền (đơn sắc hoặc gradient 2-3 màu),
+             * và dòng văn bản bên dưới (có font chữ, cỡ chữ, màu sắc, đậm/nghiêng) lên khung xem trước.
+             */
+            function applyOuterFrameAndCaption() {
+                const borderType = els.borderStyle.value;
+                const borderW = parseInt(els.borderWidth.value, 10);
+                const borderR = parseInt(els.borderRadius.value, 10);
+                const isBgTransparent = state.styles.bg.transparent;
+                const bgPaint = isBgTransparent ? 'transparent' : getCssPaint(state.styles.bg);
+                const borderPaint = getCssPaint(state.styles.border);
+
+                // Reset style của khung thẻ tổng thể
+                els.qrComposedCard.style.borderRadius = `${borderR}px`;
+                els.qrComposedCard.style.position = 'relative';
+                els.qrComposedCard.style.padding = borderType === 'none' ? '12px' : `${Math.max(14, borderW + 8)}px`;
+
+                // Xóa border cũ trước khi áp dụng kiểu mới
+                els.qrComposedCard.style.border = 'none';
+                els.qrComposedCard.style.background = 'none';
+                els.qrComposedCard.style.backgroundColor = 'transparent';
+                els.qrComposedCard.style.boxShadow = 'none';
+
+                // Áp dụng màu nền cho vùng bên trong viền
+                if (borderType === 'none') {
+                    els.qrComposedCard.style.background = bgPaint;
+                } else if (borderType === 'corner-accent') {
+                    // Viền nhấn 4 góc dùng nền nội dung bên trong
+                    els.qrComposedCard.style.background = bgPaint;
+                    els.qrComposedCard.style.boxShadow = `
+                        inset ${borderW}px ${borderW}px 0 -${Math.max(0, borderW - 3)}px ${state.styles.border.c1},
+                        inset -${borderW}px -${borderW}px 0 -${Math.max(0, borderW - 3)}px ${state.styles.border.c2}
+                    `;
+                    // Vẽ 4 góc nổi bật bằng pseudo/box-shadow hoặc SVG overlay nhẹ
+                    els.qrComposedCard.style.outline = `${Math.max(2, Math.round(borderW / 2))}px dashed ${state.styles.border.c1}`;
+                    els.qrComposedCard.style.outlineOffset = '-6px';
+                } else {
+                    // Kỹ thuật CSS Border-image hỗ trợ cả màu đơn lẫn Gradient 2-3 màu mượt mà
+                    // Lưu ý: border-image không bo góc trực tiếp khi dùng gradient trong mọi trình duyệt,
+                    // nên kết hợp border-radius + padding + lớp nền bên trong để đạt hiệu ứng đẹp nhất.
+                    els.qrComposedCard.style.outline = 'none';
+                    if (state.styles.border.mode === 'solid') {
+                        els.qrComposedCard.style.borderWidth = `${borderW}px`;
+                        els.qrComposedCard.style.borderStyle = borderType;
+                        els.qrComposedCard.style.borderColor = state.styles.border.c1;
+                        els.qrComposedCard.style.background = bgPaint;
+                    } else {
+                        // Gradient 2 hoặc 3 màu cho đường viền: dùng lớp nền gradient bên ngoài + lớp nền nội dung bên trong
+                        els.qrComposedCard.style.padding = `${borderW + 12}px`;
+                        els.qrComposedCard.style.background = borderPaint;
+
+                        // Đặt màu nền nội dung QR & chữ thông qua qrCanvasContainer và qrBottomCaption
+                        els.qrCanvasContainer.style.background = bgPaint;
+                        els.qrCanvasContainer.style.borderRadius = `${Math.max(4, borderR - 6)}px`;
+                        els.qrCanvasContainer.style.padding = '6px';
+
+                        if (borderType === 'dashed' || borderType === 'dotted' || borderType === 'double' || borderType === 'groove') {
+                            els.qrComposedCard.style.boxShadow = `inset 0 0 0 2px rgba(255,255,255,0.45)`;
+                        }
+                    }
+                }
+
+                // Nếu không phải chế độ gradient border thì reset style phụ của qrCanvasContainer
+                if (borderType === 'none' || borderType === 'corner-accent' || state.styles.border.mode === 'solid') {
+                    els.qrCanvasContainer.style.background = 'transparent';
+                    els.qrCanvasContainer.style.borderRadius = '0px';
+                    els.qrCanvasContainer.style.padding = '0px';
+                }
+
+                // Cấu hình dòng văn bản bên dưới mã QR
+                const showCaption = els.enableCaption.checked && els.captionText.value.trim().length > 0;
+                if (showCaption) {
+                    els.qrBottomCaption.classList.remove('hidden');
+                    els.qrBottomCaption.textContent = els.captionText.value.trim();
+                    els.qrBottomCaption.style.fontFamily = els.captionFont.value;
+                    els.qrBottomCaption.style.fontSize = `${parseInt(els.captionSize.value, 10)}px`;
+                    els.qrBottomCaption.style.color = els.captionColor.value;
+                    els.qrBottomCaption.style.fontWeight = els.captionBold.checked ? '700' : '400';
+                    els.qrBottomCaption.style.fontStyle = els.captionItalic.checked ? 'italic' : 'normal';
+                    els.qrBottomCaption.style.marginTop = '10px';
+                    els.qrBottomCaption.style.lineHeight = '1.3';
+                    els.qrBottomCaption.style.letterSpacing = '0.02em';
+                } else {
+                    els.qrBottomCaption.classList.add('hidden');
+                    els.qrBottomCaption.textContent = '';
+                }
+            }
+
             function fitPreviewCanvas() {
                 const canvasOrSvg = els.qrCanvasContainer.firstElementChild;
                 if (canvasOrSvg) {
-                    canvasOrSvg.style.maxWidth = '100%';
-                    canvasOrSvg.style.maxHeight = '100%';
+                    canvasOrSvg.style.maxWidth = '240px';
+                    canvasOrSvg.style.maxHeight = '240px';
                     canvasOrSvg.style.width = 'auto';
                     canvasOrSvg.style.height = 'auto';
                     canvasOrSvg.style.display = 'block';
                 }
             }
 
-            // Hàm cập nhật toàn bộ cấu hình QR Code
             function updateQRCode() {
                 try {
                     const payload = buildQRPayload();
@@ -896,14 +1385,13 @@
                     const ecc = els.qrEcc.value;
                     const margin = parseInt(els.qrMargin.value, 10);
                     const dotType = els.dotStyle.value;
-                    const fg = els.fgColor.value;
-                    const isTransparent = els.transparentBg.checked;
-                    const bg = isTransparent ? "transparent" : els.bgColor.value;
                     const logoRatio = parseInt(els.logoSizeRatio.value, 10) / 100;
 
-                    // Cập nhật nhãn hiển thị thông số
                     els.qrSizeVal.textContent = `${size} x ${size}`;
                     els.qrMarginVal.textContent = `${margin} px`;
+                    els.borderWidthVal.textContent = `${els.borderWidth.value} px`;
+                    els.borderRadiusVal.textContent = `${els.borderRadius.value} px`;
+                    els.captionSizeVal.textContent = `${els.captionSize.value} px`;
                     els.logoSizeVal.textContent = `${els.logoSizeRatio.value}%`;
                     els.imgPaddingVal.textContent = `${els.imgPadding.value}%`;
                     els.imgQualityVal.textContent = `${els.imgQuality.value}%`;
@@ -917,6 +1405,18 @@
                     };
                     els.previewBadge.textContent = `${modeLabels[state.currentMode]} • ECC: ${ecc} • ${size}px`;
 
+                    const dotsPaint = getQrStylingColorConfig(state.styles.dots);
+                    const isBgTransparent = state.styles.bg.transparent;
+
+                    // Thư viện qr-code-styling hỗ trợ màu đơn hoặc gradient 2 màu cho backgroundOptions;
+                    // nếu chọn gradient 3 màu cho nền thì render nền gradient trên khung thẻ và để canvas trong suốt để giữ đủ 3 màu mượt mà
+                    let qrBgConfig;
+                    if (isBgTransparent || state.styles.bg.mode === 'gradient3') {
+                        qrBgConfig = { color: 'transparent', gradient: undefined };
+                    } else {
+                        qrBgConfig = getQrStylingColorConfig(state.styles.bg);
+                    }
+
                     const logoUrl = getActiveLogoDataUrl();
 
                     qrCode.update({
@@ -928,20 +1428,21 @@
                             errorCorrectionLevel: ecc
                         },
                         dotsOptions: {
-                            color: fg,
-                            type: dotType
+                            type: dotType,
+                            color: dotsPaint.color,
+                            gradient: dotsPaint.gradient
                         },
                         cornersSquareOptions: {
-                            color: fg,
-                            type: dotType === 'dots' || dotType === 'extra-rounded' ? 'extra-rounded' : 'square'
+                            type: dotType === 'dots' || dotType === 'extra-rounded' ? 'extra-rounded' : 'square',
+                            color: dotsPaint.color,
+                            gradient: dotsPaint.gradient
                         },
                         cornersDotOptions: {
-                            color: fg,
-                            type: dotType === 'dots' ? 'dot' : 'square'
+                            type: dotType === 'dots' ? 'dot' : 'square',
+                            color: dotsPaint.color,
+                            gradient: dotsPaint.gradient
                         },
-                        backgroundOptions: {
-                            color: bg
-                        },
+                        backgroundOptions: qrBgConfig,
                         image: logoUrl,
                         imageOptions: {
                             margin: 5,
@@ -950,19 +1451,147 @@
                         }
                     });
 
+                    applyOuterFrameAndCaption();
                     setTimeout(fitPreviewCanvas, 20);
                 } catch (err) {
                     console.error("Lỗi cập nhật QR:", err);
                 }
             }
 
-            // === XỬ LÝ CHUYỂN TAB CHẾ ĐỘ (URL, TEXT, WIFI, EMAIL, VCARD) ===
+            /**
+             * Vẽ toàn bộ thẻ QR hoàn chỉnh (Viền ngoài + Nền + QR + Nhãn chữ bên dưới) ra Canvas để xuất ảnh
+             */
+            async function exportComposedImage(extension) {
+                const qrSize = parseInt(els.qrSize.value, 10);
+                const borderType = els.borderStyle.value;
+                const borderW = borderType === 'none' ? 0 : parseInt(els.borderWidth.value, 10);
+                const borderR = parseInt(els.borderRadius.value, 10);
+                const showCaption = els.enableCaption.checked && els.captionText.value.trim().length > 0;
+                const captionStr = els.captionText.value.trim();
+                const captionFontSize = parseInt(els.captionSize.value, 10);
+                const captionFontFamily = els.captionFont.value;
+                const captionColor = els.captionColor.value;
+                const fontWeight = els.captionBold.checked ? '700' : '400';
+                const fontStyle = els.captionItalic.checked ? 'italic' : 'normal';
+
+                const innerPad = borderType === 'none' ? 16 : borderW + 16;
+                const captionHeight = showCaption ? Math.ceil(captionFontSize * 1.6 + 12) : 0;
+
+                const totalWidth = qrSize + innerPad * 2;
+                const totalHeight = qrSize + innerPad * 2 + captionHeight;
+
+                const outCanvas = document.createElement('canvas');
+                outCanvas.width = totalWidth;
+                outCanvas.height = totalHeight;
+                const ctx = outCanvas.getContext('2d');
+
+                // Nếu xuất JPEG (không hỗ trợ trong suốt) thì lót nền trắng mặc định nếu nền chọn trong suốt
+                if (extension === 'jpeg' && state.styles.bg.transparent) {
+                    ctx.fillStyle = '#ffffff';
+                    ctx.fillRect(0, 0, totalWidth, totalHeight);
+                }
+
+                // Helper tạo CanvasGradient cho ctx
+                function createCanvasGradient(styleObj, x, y, w, h) {
+                    if (styleObj.mode === 'solid') return styleObj.c1;
+                    let grad;
+                    if (styleObj.dir === 'radial') {
+                        grad = ctx.createRadialGradient(x + w / 2, y + h / 2, 10, x + w / 2, y + h / 2, Math.max(w, h) / 2);
+                    } else if (styleObj.dir === 'linear-90') {
+                        grad = ctx.createLinearGradient(x, y, x + w, y);
+                    } else if (styleObj.dir === 'linear-180') {
+                        grad = ctx.createLinearGradient(x, y, x, y + h);
+                    } else if (styleObj.dir === 'linear-45') {
+                        grad = ctx.createLinearGradient(x, y + h, x + w, y);
+                    } else {
+                        grad = ctx.createLinearGradient(x, y, x + w, y + h);
+                    }
+                    grad.addColorStop(0, styleObj.c1);
+                    if (styleObj.mode === 'gradient3') {
+                        grad.addColorStop(0.5, styleObj.c2);
+                        grad.addColorStop(1, styleObj.c3);
+                    } else {
+                        grad.addColorStop(1, styleObj.c2);
+                    }
+                    return grad;
+                }
+
+                // Vẽ nền thẻ & đường viền bao ngoài
+                ctx.save();
+                ctx.beginPath();
+                ctx.roundRect(0, 0, totalWidth, totalHeight, borderR);
+                ctx.clip();
+
+                if (!state.styles.bg.transparent) {
+                    ctx.fillStyle = createCanvasGradient(state.styles.bg, 0, 0, totalWidth, totalHeight);
+                    ctx.fillRect(0, 0, totalWidth, totalHeight);
+                }
+
+                if (borderType !== 'none') {
+                    const borderPaint = createCanvasGradient(state.styles.border, 0, 0, totalWidth, totalHeight);
+                    ctx.save();
+                    ctx.beginPath();
+                    ctx.roundRect(borderW / 2, borderW / 2, totalWidth - borderW, totalHeight - borderW, Math.max(0, borderR - borderW / 2));
+                    ctx.strokeStyle = borderPaint;
+                    ctx.lineWidth = borderW;
+                    if (borderType === 'dashed') ctx.setLineDash([borderW * 2.2, borderW * 1.4]);
+                    if (borderType === 'dotted') ctx.setLineDash([borderW * 0.4, borderW * 1.8]);
+                    ctx.stroke();
+                    ctx.restore();
+                }
+                ctx.restore();
+
+                // Lấy ảnh QR từ qr-code-styling
+                const rawBlob = await qrCode.getRawData('png');
+                const qrImgUrl = URL.createObjectURL(rawBlob);
+                await new Promise((resolve, reject) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        ctx.drawImage(img, innerPad, innerPad, qrSize, qrSize);
+                        URL.revokeObjectURL(qrImgUrl);
+                        resolve();
+                    };
+                    img.onerror = (e) => {
+                        URL.revokeObjectURL(qrImgUrl);
+                        reject(e);
+                    };
+                    img.src = qrImgUrl;
+                });
+
+                // Vẽ dòng chữ bên dưới mã QR
+                if (showCaption) {
+                    ctx.save();
+                    ctx.font = `${fontStyle} ${fontWeight} ${captionFontSize}px ${captionFontFamily}`;
+                    ctx.fillStyle = captionColor;
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    const textY = innerPad + qrSize + captionHeight / 2;
+                    ctx.fillText(captionStr, totalWidth / 2, textY, totalWidth - innerPad * 2);
+                    ctx.restore();
+                }
+
+                const mimeMap = {
+                    png: 'image/png',
+                    jpeg: 'image/jpeg',
+                    webp: 'image/webp'
+                };
+                const mime = mimeMap[extension] || 'image/png';
+                const dataUrl = outCanvas.toDataURL(mime, 0.95);
+
+                const link = document.createElement('a');
+                link.download = `qrcode-${state.currentMode}-${Date.now()}.${extension}`;
+                link.href = dataUrl;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            }
+
+            // === SỰ KIỆN TAB CHẾ ĐỘ ===
             els.modeTabs.forEach(tab => {
                 tab.addEventListener('click', () => {
                     const targetMode = tab.getAttribute('data-mode');
                     state.currentMode = targetMode;
 
-                    // Cập nhật UI các nút tab
                     els.modeTabs.forEach(t => {
                         t.classList.remove('active', 'bg-white', 'text-indigo-600', 'shadow-sm', 'font-semibold');
                         t.classList.add('text-slate-600', 'font-medium');
@@ -970,28 +1599,22 @@
                     tab.classList.add('active', 'bg-white', 'text-indigo-600', 'shadow-sm', 'font-semibold');
                     tab.classList.remove('text-slate-600', 'font-medium');
 
-                    // Hiển thị panel tương ứng
-                    els.modePanels.forEach(panel => {
-                        panel.classList.add('hidden');
-                    });
+                    els.modePanels.forEach(panel => panel.classList.add('hidden'));
                     document.getElementById(`panel-${targetMode}`).classList.remove('hidden');
 
                     updateQRCode();
                 });
             });
 
-            // Lắng nghe sự kiện nhập liệu trên tất cả các form
-            const allInputs = [
+            [
                 els.inputUrl, els.inputText,
                 els.wifiSsid, els.wifiPassword,
                 els.emailTo, els.emailSubject, els.emailBody,
                 els.vcardLastName, els.vcardFirstName, els.vcardPhone,
                 els.vcardEmail, els.vcardOrg, els.vcardTitle,
                 els.vcardUrl, els.vcardAddress
-            ];
-            allInputs.forEach(input => input.addEventListener('input', updateQRCode));
+            ].forEach(input => input.addEventListener('input', updateQRCode));
 
-            // Xử lý riêng cho Wi-Fi (Ẩn mật khẩu khi chọn Không mật khẩu, nút hiện/ẩn pass)
             els.wifiEncryption.addEventListener('change', () => {
                 if (els.wifiEncryption.value === 'nopass') {
                     els.wifiPassContainer.classList.add('opacity-40', 'pointer-events-none');
@@ -1007,14 +1630,99 @@
                 els.toggleWifiPass.innerHTML = isPass ? '<i class="fa-solid fa-eye-slash"></i>' : '<i class="fa-solid fa-eye"></i>';
             });
 
-            // === XỬ LÝ TẢI ẢNH LOGO LÊN (UPLOAD, DRAG & DROP) ===
+            // === SỰ KIỆN MÀU SẮC & GRADIENT (2-3 MÀU) ===
+            els.colorTargetBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    state.activeColorTarget = btn.getAttribute('data-colortarget');
+                    els.colorTargetBtns.forEach(b => {
+                        b.classList.remove('active', 'bg-white', 'text-indigo-600', 'shadow-sm', 'font-semibold');
+                        b.classList.add('text-slate-600', 'font-medium');
+                    });
+                    btn.classList.add('active', 'bg-white', 'text-indigo-600', 'shadow-sm', 'font-semibold');
+                    btn.classList.remove('text-slate-600', 'font-medium');
+                    syncColorEditorUI();
+                });
+            });
+
+            els.colorModeSelect.addEventListener('change', () => {
+                state.styles[state.activeColorTarget].mode = els.colorModeSelect.value;
+                syncColorEditorUI();
+                updateQRCode();
+            });
+
+            els.gradientDirSelect.addEventListener('change', () => {
+                state.styles[state.activeColorTarget].dir = els.gradientDirSelect.value;
+                updateQRCode();
+            });
+
+            els.transparentBg.addEventListener('change', () => {
+                state.styles.bg.transparent = els.transparentBg.checked;
+                syncColorEditorUI();
+                updateQRCode();
+            });
+
+            function bindColorSlot(pickerEl, hexEl, slotKey) {
+                pickerEl.addEventListener('input', (e) => {
+                    const val = e.target.value;
+                    state.styles[state.activeColorTarget][slotKey] = val;
+                    hexEl.value = val.toUpperCase();
+                    updateQRCode();
+                });
+                hexEl.addEventListener('input', (e) => {
+                    let val = e.target.value.trim();
+                    if (!val.startsWith('#')) val = '#' + val;
+                    if (/^#[0-9A-Fa-f]{6}$/.test(val)) {
+                        state.styles[state.activeColorTarget][slotKey] = val.toLowerCase();
+                        pickerEl.value = val;
+                        updateQRCode();
+                    }
+                });
+            }
+            bindColorSlot(els.c1Picker, els.c1Hex, 'c1');
+            bindColorSlot(els.c2Picker, els.c2Hex, 'c2');
+            bindColorSlot(els.c3Picker, els.c3Hex, 'c3');
+
+            // === SỰ KIỆN ĐƯỜNG VIỀN BAO NGOÀI ===
+            [els.borderStyle, els.borderWidth, els.borderRadius].forEach(el => {
+                el.addEventListener('input', updateQRCode);
+                el.addEventListener('change', updateQRCode);
+            });
+
+            // === SỰ KIỆN VĂN BẢN BÊN DƯỚI & CHỌN FONT ===
+            els.enableCaption.addEventListener('change', () => {
+                if (els.enableCaption.checked) {
+                    els.captionOptionsPanel.classList.remove('hidden');
+                } else {
+                    els.captionOptionsPanel.classList.add('hidden');
+                }
+                updateQRCode();
+            });
+
+            [els.captionText, els.captionFont, els.captionSize, els.captionBold, els.captionItalic].forEach(el => {
+                el.addEventListener('input', updateQRCode);
+                el.addEventListener('change', updateQRCode);
+            });
+
+            els.captionColor.addEventListener('input', (e) => {
+                els.captionColorHex.value = e.target.value.toUpperCase();
+                updateQRCode();
+            });
+            els.captionColorHex.addEventListener('input', (e) => {
+                let val = e.target.value.trim();
+                if (!val.startsWith('#')) val = '#' + val;
+                if (/^#[0-9A-Fa-f]{6}$/.test(val)) {
+                    els.captionColor.value = val;
+                    updateQRCode();
+                }
+            });
+
+            // === SỰ KIỆN LOGO ===
             function handleImageFile(file) {
                 if (!file) return;
                 if (!file.type.startsWith('image/')) {
                     showToast('Vui lòng chọn tệp hình ảnh hợp lệ (PNG, JPG, WEBP, SVG).');
                     return;
                 }
-
                 const reader = new FileReader();
                 reader.onload = (event) => {
                     const img = new Image();
@@ -1027,27 +1735,19 @@
                         updateQRCode();
                         showToast('Đã tải lên & tự động cắt vuông, nén tối ưu Logo!');
                     };
-                    img.onerror = () => {
-                        showToast('Không thể đọc tệp ảnh này. Vui lòng thử ảnh khác.');
-                    };
+                    img.onerror = () => showToast('Không thể đọc tệp ảnh này. Vui lòng thử ảnh khác.');
                     img.src = event.target.result;
                 };
                 reader.readAsDataURL(file);
             }
 
             els.dropZone.addEventListener('click', (e) => {
-                // Tránh kích hoạt 2 lần nếu bấm vào nút Xóa
                 if (e.target.closest('#removeLogoBtn')) return;
                 els.logoFileInput.click();
             });
-
             els.logoFileInput.addEventListener('change', (e) => {
-                if (e.target.files && e.target.files[0]) {
-                    handleImageFile(e.target.files[0]);
-                }
+                if (e.target.files && e.target.files[0]) handleImageFile(e.target.files[0]);
             });
-
-            // Kéo thả ảnh vào vùng DropZone
             els.dropZone.addEventListener('dragover', (e) => {
                 e.preventDefault();
                 els.dropZone.classList.add('border-indigo-500', 'bg-indigo-50/60');
@@ -1058,12 +1758,9 @@
             els.dropZone.addEventListener('drop', (e) => {
                 e.preventDefault();
                 els.dropZone.classList.remove('border-indigo-500', 'bg-indigo-50/60');
-                if (e.dataTransfer.files && e.dataTransfer.files[0]) {
-                    handleImageFile(e.dataTransfer.files[0]);
-                }
+                if (e.dataTransfer.files && e.dataTransfer.files[0]) handleImageFile(e.dataTransfer.files[0]);
             });
 
-            // Xóa ảnh logo đã tải
             els.removeLogoBtn.addEventListener('click', (e) => {
                 e.stopPropagation();
                 state.rawLogoImage = null;
@@ -1076,12 +1773,10 @@
                 showToast('Đã gỡ bỏ ảnh Logo.');
             });
 
-            // Chuyển đổi giữa Tab Logo Ảnh và Logo Chữ
             els.logoTypeBtns.forEach(btn => {
                 btn.addEventListener('click', () => {
                     const type = btn.getAttribute('data-logotype');
                     state.logoType = type;
-
                     els.logoTypeBtns.forEach(b => {
                         b.classList.remove('active', 'bg-white', 'text-indigo-600', 'shadow-sm', 'font-semibold');
                         b.classList.add('text-slate-600', 'font-medium');
@@ -1100,7 +1795,6 @@
                 });
             });
 
-            // Các sự kiện tùy chỉnh Logo Ảnh (Màu nền, trong suốt, khung cắt, padding, chất lượng nén)
             els.imgTransparentBg.addEventListener('change', (e) => {
                 if (e.target.checked) {
                     els.imgBgColorControl.classList.add('opacity-40', 'pointer-events-none');
@@ -1121,49 +1815,9 @@
                     updateQRCode();
                 }
             });
-            els.imgCropShape.addEventListener('change', updateQRCode);
-            els.imgPadding.addEventListener('input', updateQRCode);
-            els.imgQuality.addEventListener('input', updateQRCode);
-
-            // === CÁC SỰ KIỆN THÔNG SỐ KỸ THUẬT, MÀU SẮC & LOGO CHỮ ===
-            els.qrSize.addEventListener('input', updateQRCode);
-            els.qrEcc.addEventListener('change', updateQRCode);
-            els.dotStyle.addEventListener('change', updateQRCode);
-            els.qrMargin.addEventListener('input', updateQRCode);
-
-            els.fgColor.addEventListener('input', (e) => {
-                els.fgColorHex.value = e.target.value.toUpperCase();
-                updateQRCode();
-            });
-            els.fgColorHex.addEventListener('input', (e) => {
-                let val = e.target.value;
-                if (!val.startsWith('#')) val = '#' + val;
-                if (/^#[0-9A-Fa-f]{6}$/.test(val)) {
-                    els.fgColor.value = val;
-                    updateQRCode();
-                }
-            });
-
-            els.bgColor.addEventListener('input', (e) => {
-                els.bgColorHex.value = e.target.value.toUpperCase();
-                updateQRCode();
-            });
-            els.bgColorHex.addEventListener('input', (e) => {
-                let val = e.target.value;
-                if (!val.startsWith('#')) val = '#' + val;
-                if (/^#[0-9A-Fa-f]{6}$/.test(val)) {
-                    els.bgColor.value = val;
-                    updateQRCode();
-                }
-            });
-
-            els.transparentBg.addEventListener('change', (e) => {
-                if (e.target.checked) {
-                    els.bgColorWrapper.classList.add('opacity-40', 'pointer-events-none');
-                } else {
-                    els.bgColorWrapper.classList.remove('opacity-40', 'pointer-events-none');
-                }
-                updateQRCode();
+            [els.imgCropShape, els.imgPadding, els.imgQuality, els.qrSize, els.qrEcc, els.dotStyle, els.qrMargin, els.logoText, els.logoShape, els.logoSizeRatio].forEach(el => {
+                el.addEventListener('input', updateQRCode);
+                el.addEventListener('change', updateQRCode);
             });
 
             els.enableLogo.addEventListener('change', (e) => {
@@ -1171,7 +1825,7 @@
                     els.logoOptionsPanel.classList.remove('hidden');
                     if (els.qrEcc.value === 'L' || els.qrEcc.value === 'M') {
                         els.qrEcc.value = 'H';
-                        showToast('Đã tự động nâng mức sửa lỗi lên Cao nhất (H) để bảo vệ mã khi chèn Logo.');
+                        showToast('Đã tự động nâng mức sửa lỗi lên Cao nhất (H) khi bật Logo.');
                     }
                 } else {
                     els.logoOptionsPanel.classList.add('hidden');
@@ -1179,39 +1833,35 @@
                 updateQRCode();
             });
 
-            els.logoText.addEventListener('input', updateQRCode);
-            els.logoShape.addEventListener('change', updateQRCode);
-            els.logoSizeRatio.addEventListener('input', updateQRCode);
-
             els.logoTextColor.addEventListener('input', (e) => {
                 els.logoTextColorLabel.textContent = e.target.value.toUpperCase();
                 updateQRCode();
             });
-
             els.logoBgColor.addEventListener('input', (e) => {
                 els.logoBgColorLabel.textContent = e.target.value.toUpperCase();
                 updateQRCode();
             });
 
-            // Tải xuống file
+            // === TẢI XUỐNG FILE ===
             els.downloadBtn.addEventListener('click', async () => {
                 const ext = els.fileFormat.value;
-                const fileName = `qrcode-${state.currentMode}-${Date.now()}`;
                 try {
-                    await qrCode.download({
-                        name: fileName,
-                        extension: ext
-                    });
-                    showToast(`Đã tải xuống tệp ${fileName}.${ext}`);
+                    if (ext === 'svg') {
+                        const fileName = `qrcode-${state.currentMode}-${Date.now()}`;
+                        await qrCode.download({ name: fileName, extension: 'svg' });
+                        showToast(`Đã tải xuống tệp vector ${fileName}.svg`);
+                    } else {
+                        await exportComposedImage(ext);
+                        showToast(`Đã tải xuống mã QR hoàn chỉnh (.${ext.toUpperCase()})!`);
+                    }
                 } catch (err) {
                     console.error("Lỗi khi tải xuống:", err);
                     showToast("Có lỗi xảy ra khi xuất tệp. Vui lòng thử lại!");
                 }
             });
 
-            // Đặt lại mặc định
+            // === ĐẶT LẠI MẶC ĐỊNH ===
             els.resetBtn.addEventListener('click', () => {
-                // Reset về tab URL
                 els.modeTabs[0].click();
                 els.inputUrl.value = "https://example.com";
                 els.inputText.value = "Xin chào! Đây là mã QR văn bản thuần túy.";
@@ -1232,19 +1882,32 @@
                 els.vcardUrl.value = "";
                 els.vcardAddress.value = "";
 
-                // Reset thông số & màu sắc
                 els.qrSize.value = 300;
                 els.qrEcc.value = "M";
                 els.dotStyle.value = "rounded";
-                els.qrMargin.value = 10;
-                els.fgColor.value = "#0f172a";
-                els.fgColorHex.value = "#0F172A";
-                els.bgColor.value = "#ffffff";
-                els.bgColorHex.value = "#FFFFFF";
-                els.transparentBg.checked = false;
-                els.bgColorWrapper.classList.remove('opacity-40', 'pointer-events-none');
+                els.qrMargin.value = 12;
 
-                // Reset Logo
+                state.styles = {
+                    dots: { mode: 'gradient2', dir: 'linear-135', c1: '#4f46e5', c2: '#ec4899', c3: '#f59e0b' },
+                    bg: { mode: 'solid', dir: 'linear-135', c1: '#ffffff', c2: '#f1f5f9', c3: '#e0e7ff', transparent: false },
+                    border: { mode: 'gradient2', dir: 'linear-135', c1: '#4f46e5', c2: '#ec4899', c3: '#f59e0b' }
+                };
+                els.colorTargetBtns[0].click();
+
+                els.borderStyle.value = "solid";
+                els.borderWidth.value = 6;
+                els.borderRadius.value = 24;
+
+                els.enableCaption.checked = true;
+                els.captionOptionsPanel.classList.remove('hidden');
+                els.captionText.value = "QUÉT MÃ ĐỂ TRẢI NGHIỆM";
+                els.captionFont.value = "'Be Vietnam Pro', sans-serif";
+                els.captionSize.value = 16;
+                els.captionColor.value = "#0f172a";
+                els.captionColorHex.value = "#0F172A";
+                els.captionBold.checked = true;
+                els.captionItalic.checked = false;
+
                 els.enableLogo.checked = false;
                 els.logoOptionsPanel.classList.add('hidden');
                 els.logoTypeBtns[0].click();
@@ -1260,7 +1923,6 @@
                 els.imgCropShape.value = "rounded";
                 els.imgPadding.value = 12;
                 els.imgQuality.value = 85;
-
                 els.logoText.value = "LOGO";
                 els.logoShape.value = "rounded";
                 els.logoTextColor.value = "#ffffff";
@@ -1269,12 +1931,14 @@
                 els.logoBgColorLabel.textContent = "#4F46E5";
                 els.logoSizeRatio.value = 25;
                 els.fileFormat.value = "png";
-                
+
+                syncColorEditorUI();
                 updateQRCode();
                 showToast("Đã khôi phục toàn bộ cài đặt mặc định!");
             });
 
             // Khởi chạy lần đầu
+            syncColorEditorUI();
             updateQRCode();
         });
     </script>
